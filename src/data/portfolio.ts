@@ -101,7 +101,7 @@ export const portfolio: Portfolio = {
     {
       id: "deloitte",
       company: "Deloitte",
-      title: "Software Engineer",
+      title: "Data Analyst",
       employmentType: "Full-time",
       duration: "Jun 2026 – Present · 6 mos",
       location: "Hybrid",
