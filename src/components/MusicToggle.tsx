@@ -30,7 +30,12 @@ function startOnLoad() {
 
   const onGesture = (event: Event) => {
     const target = event.target;
-    if (target instanceof Element && target.closest("[data-music-toggle]")) return;
+    if (
+      target instanceof Element &&
+      target.closest("[data-music-toggle], [data-theme-toggle]")
+    ) {
+      return;
+    }
     element.play().then(clearGesture).catch(() => {});
   };
 

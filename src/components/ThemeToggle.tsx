@@ -81,6 +81,7 @@ export function ThemeToggle({
       aria-hidden={tabIndex < 0 ? true : undefined}
       aria-label={light ? "Switch to dark theme" : "Switch to light theme"}
       aria-pressed={light}
+      data-theme-toggle=""
       onClick={toggleTheme}
       className={
         dock
