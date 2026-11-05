@@ -3,7 +3,7 @@ import { portfolio } from "../data/portfolio";
 import { ProjectVisual } from "./ProjectVisual";
 import { Section } from "./Section";
 import { TechBadge } from "./TechBadge";
-import { card } from "./styles";
+import { card, ghostButton } from "./styles";
 
 function ProjectLink({
   href,
@@ -69,8 +69,26 @@ export function Projects() {
                       <ProjectLink href={project.github} label="GitHub" icon={Github} />
                     ) : null}
                     {project.live ? (
-                      <ProjectLink href={project.live} label="Live demo" icon={ArrowUpRight} />
-                    ) : null}
+                      <a
+                        href={project.live}
+                        className={ghostButton}
+                        target={project.live.startsWith("http") ? "_blank" : undefined}
+                        rel={project.live.startsWith("http") ? "noreferrer noopener" : undefined}
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                        Live demo
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        className={`${ghostButton} cursor-not-allowed opacity-50`}
+                        disabled
+                        title="Add a live URL in portfolio.ts to enable this link."
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                        Live demo
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
