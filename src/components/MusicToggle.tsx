@@ -1,7 +1,7 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const TRACK = "/music.mp3";
+const TRACK = "/attack-on-titan-theme.mp3";
 
 let audio: HTMLAudioElement | null = null;
 
