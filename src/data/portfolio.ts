@@ -99,18 +99,6 @@ export const portfolio: Portfolio = {
   ],
   experience: [
     {
-      id: "deloitte",
-      company: "Deloitte",
-      title: "Data Analyst",
-      employmentType: "Full-time",
-      duration: "Jun 2026 – Present · 6 mos",
-      location: "Hybrid",
-      current: true,
-      description: "",
-      responsibilities: [],
-      technologies: [],
-    },
-    {
       id: "oasis-infobyte",
       company: "Oasis Infobyte",
       title: "Data Analyst",
