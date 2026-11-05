@@ -5,8 +5,6 @@ const TRACK = "/music.mp3";
 
 let audio: HTMLAudioElement | null = null;
 
-let bootstrapped = false;
-
 function getAudio() {
   if (!audio) {
     audio = new Audio(TRACK);
@@ -14,38 +12,6 @@ function getAudio() {
     audio.preload = "auto";
   }
   return audio;
-}
-
-function startOnLoad() {
-  if (bootstrapped) return;
-  bootstrapped = true;
-
-  const element = getAudio();
-  element.currentTime = 0;
-
-  const clearGesture = () => {
-    window.removeEventListener("pointerdown", onGesture, true);
-    window.removeEventListener("keydown", onGesture, true);
-  };
-
-  const onGesture = (event: Event) => {
-    const target = event.target;
-    if (
-      target instanceof Element &&
-      target.closest("[data-music-toggle], [data-theme-toggle]")
-    ) {
-      return;
-    }
-    element.play().then(clearGesture).catch(() => {});
-  };
-
-  element
-    .play()
-    .then(clearGesture)
-    .catch(() => {
-      window.addEventListener("pointerdown", onGesture, true);
-      window.addEventListener("keydown", onGesture, true);
-    });
 }
 
 export function MusicToggle({
@@ -59,7 +25,6 @@ export function MusicToggle({
 
   useEffect(() => {
     const element = getAudio();
-    startOnLoad();
     const sync = () => setPlaying(!element.paused);
     element.addEventListener("play", sync);
     element.addEventListener("pause", sync);
