@@ -43,3 +43,23 @@
 11. **The page could shift sideways.**  
     The desktop dock used `100vw`, which includes the scrollbar and can create a horizontal scroll.  
     **Fix:** Position the dock from the layout width and clip horizontal overflow on the page.
+
+12. **Direct section links opened at the top of the portfolio.**
+    On first load, the browser could not find a section target before React rendered it.
+
+    **Fix:** Scroll to the requested section after the app renders, including when navigating browser history.
+
+13. **Search previews still advertised the removed Deloitte role.**
+    The page metadata retained the company in its title, description, and keywords.
+
+    **Fix:** Align the metadata with the current portfolio content.
+
+14. **The hero image emitted a React warning.**
+    React 18 did not recognize the camel-case `fetchPriority` prop.
+
+    **Fix:** Remove the unsupported priority prop.
+
+15. **The music track downloaded before the visitor chose to play it.**
+    Creating the audio element with `preload="auto"` could fetch the 7 MB track on every visit.
+
+    **Fix:** Defer loading until the visitor starts playback.

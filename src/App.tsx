@@ -15,20 +15,39 @@ function isResumeHash() {
 
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(isResumeHash);
+  const [hash, setHash] = useState(() => window.location.hash);
 
   useEffect(() => {
-    const sync = () => setResumeOpen(isResumeHash());
+    const sync = () => {
+      setResumeOpen(isResumeHash());
+      setHash(window.location.hash);
+    };
     window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
   }, []);
 
   useEffect(() => {
     document.title = resumeOpen
       ? `${portfolio.name} — Resume`
       : `${portfolio.name} — ${portfolio.role}`;
-    if (!resumeOpen) return;
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [resumeOpen]);
+    if (resumeOpen) {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      return;
+    }
+
+    const id = hash.slice(1);
+    const section = id ? document.getElementById(id) : null;
+    if (!section) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      section.scrollIntoView({ behavior: "auto", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash, resumeOpen]);
 
   return (
     <div className="min-h-screen bg-transparent pb-28 text-white min-[1100px]:pb-0">

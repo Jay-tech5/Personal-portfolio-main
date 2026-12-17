@@ -39,7 +39,6 @@ export function Hero() {
             alt=""
             width={1280}
             height={720}
-            fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover object-center"
             onError={() => setBannerFailed(true)}
           />

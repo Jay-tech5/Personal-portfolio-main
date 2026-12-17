@@ -9,7 +9,7 @@ function getAudio() {
   if (!audio) {
     audio = new Audio(TRACK);
     audio.loop = true;
-    audio.preload = "auto";
+    audio.preload = "none";
   }
   return audio;
 }
