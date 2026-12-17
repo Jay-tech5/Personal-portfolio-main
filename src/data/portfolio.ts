@@ -99,23 +99,6 @@ export const portfolio: Portfolio = {
   ],
   experience: [
     {
-      id: "deloitte",
-      company: "Deloitte",
-      title: "Data Analyst",
-      employmentType: "Full-time",
-      duration: "Present",
-      location: "India",
-      current: true,
-      highlight: "Data Analysis and Business Insights",
-      description:
-        "Working as a Data Analyst at Deloitte, transforming raw data into clear reports, dashboards, and actionable business insights.",
-      responsibilities: [
-        "Analyzing data and identifying trends, patterns, and performance insights.",
-        "Building reports and dashboards to support data-driven decisions.",
-      ],
-      technologies: ["Data Analysis", "SQL", "Python", "Power BI", "Excel"],
-    },
-    {
       id: "oasis-infobyte",
       company: "Oasis Infobyte",
       title: "Data Analyst",
